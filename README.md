@@ -2,6 +2,24 @@
 
 A production-ready ETL (Extract, Transform, Load) pipeline that pulls financial market data from public APIs, validates and transforms it, and loads it into a PostgreSQL database.
 
+## 📊 Demo Output
+
+### Stock Price Trends
+![Price Trends](images/price_trends.png)
+*Historical price data for AAPL, MSFT, GOOGL, JPM, and BAC throughout 2024*
+
+### Year-to-Date Performance Analysis
+![Performance Comparison](images/performance_comparison.png)
+*2024 YTD returns comparison showing which stocks outperformed*
+
+### Trading Volume Analysis
+![Volume Analysis](images/volume_analysis.png)
+*Average daily trading volume by ticker*
+
+### Sample of Extracted & Transformed Data
+![Data Sample](images/data_sample.png)
+*Clean, validated data ready for loading into the database*
+
 ## Features
 
 - **Extract**: Pulls real-time and historical data from Yahoo Finance API

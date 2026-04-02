@@ -9,7 +9,6 @@ from datetime import datetime
 from config import Config
 from extract import DataExtractor
 from transform import DataTransformer
-from load import DataLoader
 
 # Configure logging
 logging.basicConfig(
@@ -46,9 +45,12 @@ class ETLPipeline:
         logger.info("="*60)
 
         try:
-            # Validate configuration
-            self.config.validate()
-            logger.info(f"Configuration validated")
+            # Validate configuration (skip DB validation for extract-only mode)
+            if not extract_only:
+                self.config.validate()
+                logger.info(f"Configuration validated")
+            else:
+                logger.info(f"Extract-only mode: skipping database validation")
             logger.info(f"Tickers: {', '.join(self.config.TICKERS)}")
             logger.info(f"Date range: {self.config.START_DATE} to {self.config.END_DATE}")
 
@@ -86,6 +88,7 @@ class ETLPipeline:
 
             # LOAD
             logger.info("\n--- LOAD PHASE ---")
+            from load import DataLoader
             with DataLoader(self.config) as loader:
                 # Load tickers first
                 loader.load_tickers(ticker_df)

@@ -40,4 +40,5 @@ logs/
 # Data
 data/
 *.csv
+!images/*.png
 *.parquet
